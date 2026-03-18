@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mock File Explorer</title>
+  <link rel="stylesheet" href="../assets/css/mock-file-explorer.css" />
+</head>
+<body>
+  <!--
+    This page is a standalone demo.
+    In your main app, copy ONLY the <div id="mfe-root">...</div> markup into your app.html
+    OR load it dynamically with fetch and insert into the DOM.
+  -->
+
+  <main class="demo">
+    <h1>Mock File Explorer (Demo)</h1>
+    <p>
+      Use the buttons below to open the mock modal. In your project, call
+      <code>MockFileExplorer.open({ mode: 'import' })</code> or <code>MockFileExplorer.open({ mode: 'export' })</code>.
+    </p>
+
+    <div class="demo-actions">
+      <button class="demo-btn" id="demoImport" type="button">Open Import</button>
+      <button class="demo-btn" id="demoExport" type="button">Open Export</button>
+    </div>
+  </main>
+
+  <!-- ============================
+       MOCK FILE EXPLORER ROOT
+       ============================ -->
+  <div id="mfe-root" class="mfe" hidden>
+    <div class="mfe__overlay" data-mfe-close>
+      <div class="mfe__window" role="dialog" aria-modal="true" aria-labelledby="mfeTitle">
+        <div class="mfe__titlebar">
+          <div class="mfe__traffic" aria-hidden="true">
+            <span class="mfe__dot mfe__dot--red"></span>
+            <span class="mfe__dot mfe__dot--yellow"></span>
+            <span class="mfe__dot mfe__dot--green"></span>
+          </div>
+
+          <div class="mfe__title" id="mfeTitle">Select a file</div>
+
+          <button class="mfe__close" type="button" aria-label="Close" data-mfe-close>✕</button>
+        </div>
+
+        <div class="mfe__toolbar">
+          <div class="mfe__crumbs" aria-label="Path">
+            <span class="mfe__crumb">This PC</span>
+            <span class="mfe__sep">›</span>
+            <span class="mfe__crumb">Downloads</span>
+          </div>
+
+          <div class="mfe__search">
+            <input class="mfe__searchInput" type="search" placeholder="Search (mock)" aria-label="Search" />
+          </div>
+        </div>
+
+        <div class="mfe__body">
+          <aside class="mfe__sidebar" aria-label="Locations">
+            <button type="button" class="mfe__sideItem mfe__sideItem--active">📥 Downloads</button>
+            <button type="button" class="mfe__sideItem">🖼️ Pictures</button>
+            <button type="button" class="mfe__sideItem">📄 Documents</button>
+            <button type="button" class="mfe__sideItem">💾 Desktop</button>
+          </aside>
+
+          <section class="mfe__files" aria-label="Files">
+            <div class="mfe__grid" id="mfeGrid">
+              <button class="mfe__item" type="button" data-mfe-item>
+                <span class="mfe__icon">📄</span>
+                <span class="mfe__name">template.json</span>
+              </button>
+              <button class="mfe__item" type="button" data-mfe-item>
+                <span class="mfe__icon">📄</span>
+                <span class="mfe__name">notes.txt</span>
+              </button>
+              <button class="mfe__item" type="button" data-mfe-item>
+                <span class="mfe__icon">📄</span>
+                <span class="mfe__name">summary.pdf</span>
+              </button>
+              <button class="mfe__item" type="button" data-mfe-item>
+                <span class="mfe__icon">🖼️</span>
+                <span class="mfe__name">screenshot.png</span>
+              </button>
+              <button class="mfe__item" type="button" data-mfe-item>
+                <span class="mfe__icon">📁</span>
+                <span class="mfe__name">assets</span>
+              </button>
+              <button class="mfe__item" type="button" data-mfe-item>
+                <span class="mfe__icon">📁</span>
+                <span class="mfe__name">carrousel</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <div class="mfe__footer">
+          <div class="mfe__selected">
+            <span class="mfe__label">Selected:</span>
+            <span id="mfeSelected" class="mfe__value">None</span>
+          </div>
+
+          <div class="mfe__actions">
+            <button class="mfe__btn mfe__btn--ghost" type="button" data-mfe-close>Cancel</button>
+            <button class="mfe__btn mfe__btn--primary" type="button" id="mfePrimaryBtn">Open</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/mock-file-explorer.js"></script>
+  <script>
+    // Demo only
+    document.getElementById('demoImport').addEventListener('click', () => {
+      window.MockFileExplorer.open({ mode: 'import' });
+    });
+    document.getElementById('demoExport').addEventListener('click', () => {
+      window.MockFileExplorer.open({ mode: 'export' });
+    });
+  </script>
+</body>
+</html>

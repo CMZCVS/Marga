@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MARGA - PathFinder</title>
+    <link rel="icon" type="image/x-icon" href="../../shared/img/favicon_io/favicon.ico">
+    <link rel='stylesheet' type='text/css' media='screen' href='../assets/css/style.css'>
+</head>
+
+<body>
+  <!-- App Shell -->
+  <div class="container">
+    <div class="header">
+      <div class="header-brand">
+        <img src="../../shared/img/logos/MARGA-Logo.png" 
+        alt="MARGA logo" 
+        class="header-logo"
+        onclick="window.location.href='../../FlowMaster/pages/Dashboard.html'" 
+        style="cursor: pointer;" />
+
+        <div class="header-brand-text">
+          <h1>M.A.R.G.A :: PathFinder</h1>
+          <p>Managed Automated Request Guidance Application: Guided Ticket Creator v0.2.1</p>
+        </div>
+        <img src="../../shared/img/logos/CVS-Logo.png" alt="MARGA logo" class="header-cvslogo" />
+      </div>
+      <div class="header-actions">
+        <!-- SEARCH BAR-->
+        <div class="header-search">
+            <input
+            type="search"
+            id="globalSearch"
+            class="search-input"
+            placeholder="🔎 Search Templates"
+            aria-label="Search"
+            list="globalSearchList"
+            />
+            
+        <datalist id="globalSearchList">
+            <option value="[ITSC - ALL] Traditional Verification Process"></option>
+            <option value="[RSSC] Retail Verification Method"></option>
+            <option value="[CVS] Clients Verification Process"></option>
+            <option value="[CVS] Vendors Verification Process"></option>
+            <option value="[CVS] Minute Clinic Medical Directors Verification Process"></option>
+            <option value="[AETH] How to: Update / Remove Credential ID"></option>
+            <option value="[ITSC - ALL] How to: Add / Re-Register Microsoft Authenticator"></option>
+        </datalist>
+        </div>
+
+        <!-- ROLE TOGGLE -->
+        <div class="header-role">
+            <div class="role-toggle" role="radiogroup" aria-label="Active role">
+                <input type="radio" name="activeRole" id="role-itsc" value="ITSC" checked />
+                <label for="role-itsc" class="role-pill">ITSC</label>
+
+                <input type="radio" name="activeRole" id="role-rssc" value="RSSC" />
+                <label for="role-rssc" class="role-pill">RSSC</label>
+            </div>
+        </div>
+
+        <!-- IMPORT -->
+        <button id="btnImport" class="import-btn" type="button" onclick="">
+            📥 Import
+        </button>
+      </div>
+    </div>
+    <div class="main-content">
+      <!-- Left Section: Workflow -->
+      <div class="left-section">
+
+          <div class="workflow-title">
+              <div class="step-indicator" id="stepIndicator">1</div>
+              <span>Follow the verification workflow</span>
+          </div>
+          
+          <div class="progress-bar">
+              <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+          </div>
+
+          <!-- CAMBIO INICIO//1/29/2026//Rachell Hernandez--> 
+          <div class="next-features">
+              <div class="carousel" id="helpCarousel" aria-label="Help images carousel">
+                  <ul class="carousel-track" id="helpCarouselTrack" aria-live="polite">
+                    <li class="carousel-slide" data-accname="Opening Spiel">
+                      <img src="../../shared/img/carrousel/OPENING SPIEL.png" alt="Opening Spiel">
+                    </li>
+                    <li class="carousel-slide" data-accname="Ping ID">
+                      <img src="../../shared/img/carrousel/PING ID.png" alt="Ping ID">
+                    </li>
+                    <li class="carousel-slide" data-accname="VIP">
+                      <img src="../../shared/img/carrousel/VIP.png" alt="VIP">
+                    </li>
+                    <li class="carousel-slide" data-accname="Closing Spiel">
+                      <img src="../../shared/img/carrousel/CLOSING SPIEL.png" alt="Closing Spiel">
+                    </li>
+                  </ul>
+                  <!-- NEW: autoplay progress bar -->
+                  <div class="carousel-progress" aria-hidden="true">
+                    <div class="carousel-progress-bar" id="helpCarouselProgress"></div>
+                  </div>
+                </div>
+          </div>
+          <!-- CAMBIO FIN//1/29/2026//Rachell Hernandez-->  
+          <div class="flow-indicator" id="flowIndicator"></div>
+          <div id="workflowContent"></div>
+      </div>
+      <!-- Right Section: Ticket Summary -->
+      <div class="right-section">
+        <div class="summary-section">
+          <!-- CAMBIO INICIO || 02/03/2026 || Guillermo Becerra -->
+          <!-- CHANGED: Ticket Summary title now includes an always-visible Reset Flow button aligned right -->
+          <div class="summary-title"><span>Ticket Summary</span>
+            <!-- ADDED: Always-visible Reset Flow button (calls resetFlow()) -->
+            <button id="resetFlowAlwaysBtn" class="btn btn-start reset-flow-btn" type="button" onclick="resetFlow()">
+              🔄 Reset Flow
+            </button>
+          </div>
+          <!-- CAMBIO FIN || 02/03/2026 || Guillermo Becerra -->
+
+          <div class="fields-row">
+              <div class="field">
+                  <input type="text" id="username" placeholder="👤 Contact:">
+              </div>
+
+              <div class="field">
+                  <input type="text" id="employeeId" placeholder="⭐ User ID:">
+              </div>
+          </div>
+
+          <div class="fields-row">
+
+              <div class="field">
+                  <select id="domain">
+                      <option value="">-- 🌐 Select Domain -- </option>
+                      <option value="Aetna">Aetna - employee</option>
+                      <option value="Aetna">CVS - employee</option>
+                      <option value="caremark">CVS - Clients</option>
+                      <option value="retail">CVS - Retail</option>
+                      <option value="clinic">CVS - Minute Clinic</option>
+                      <option value="external">CVS - Vendor</option>
+                  </select>
+              </div>
+
+              <div class="field">
+                  <input type="tel" id="callback" placeholder="📞 Callback Number:">
+              </div>
+          </div>
+
+          <!--PLUST BUTTON-->
+          <div class="field-tabs">
+              <button id="addFieldTab" class="tab-btn" type="button" aria-haspopup="true" aria-expanded="false">＋</button>
+            
+              <!-- Menú de opciones (se muestra/oculta con JS) -->
+              <!-- CAMBIO INICIO || 1/29/2026 || carlos Zepeda || F. REMOVE BUTTON -->
+              <div id="addFieldMenu" class="tab-menu" hidden>
+                <button class="tab-menu-item" data-type="machine">💻 Machine name</button>
+                <button class="tab-menu-item" data-type="escalation">🚀 Escalation</button>
+                <button class="tab-menu-item" data-type="manager">👤 Manager</button>
+                <button class="tab-menu-item" data-type="empty">➕ Empty</button>
+              </div>
+              <!-- CAMBIO FINAL || 1/29/2026 || carlos Zepeda || F. REMOVE BUTTON -->
+            </div>
+            
+            <!-- Aquí se insertarán los nuevos <div class="field"> dinamicamente -->
+            <div id="dynamicFieldsContainer"></div>
+            
+
+          <div class="field">
+              <textarea id="issue" placeholder="🔧 Issue:"></textarea>
+          </div>
+
+          <div id="summaryDisplay" style="display: none; " class="field">
+              <label>📑 Verification Steps:</label>
+              <div class="summary-text" id="summaryText"></div>
+          </div>
+          
+          <div class="field">
+              <textarea id="troubleshooting" placeholder="🔍 Troubleshooting:"></textarea>
+          </div>
+          
+          <div class="summary-actions">
+              <button class="btn-copy" type="button" onclick="copySummary()">
+                📋 Copy Summary
+              </button>
+            
+              <button class="btn-quick-disconnect" type="button" onclick="addCallDisconnectedNote()">
+                ☎
+              </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src='../assets/js/flowcharts.js'></script>
+  <script src='../assets/js/workflow.js'></script>
+  <script src='../assets/js/ticketSummary.js'></script>
+
+<script>
+  /* ================================================
+     Theme toggle (ITSC = default, RSSC = red)
+     - Adds/removes `theme-rssc` class on <body>
+     ================================================ */
+  function applyThemeFromRole(role) {
+    document.body.classList.toggle('theme-rssc', role === 'RSSC');
+    document.body.classList.toggle('theme-itsc', role === 'ITSC');
+  }
+
+  function initRoleThemeToggle() {
+    const checked = document.querySelector('input[name="activeRole"]:checked');
+    applyThemeFromRole(checked ? checked.value : 'ITSC');
+
+    document.addEventListener('change', (e) => {
+      if (e.target && e.target.name === 'activeRole') {
+        applyThemeFromRole(e.target.value);
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initRoleThemeToggle);
+</script>
+</body>
+</html>
