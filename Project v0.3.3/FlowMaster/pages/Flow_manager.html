@@ -1,0 +1,227 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+  <head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>FlowMaster > Flow Manager</title> 
+    <link rel="stylesheet" href="../assets/css/flowmanager.css"> 
+  </head> 
+  <body> 
+
+    <!-- Background Particles --> 
+    <div class="bg-particles"> 
+      <div class="particle" style="width: 80px; height: 80px; top: 10%; left: 10%; animation-delay: 0s;"></div> 
+      <div class="particle" style="width: 60px; height: 60px; top: 20%; left: 80%; animation-delay: 2s;"></div> 
+      <div class="particle" style="width: 100px; height: 100px; top: 60%; left: 15%; animation-delay: 4s;"></div> 
+      <div class="particle" style="width: 70px; height: 70px; top: 70%; left: 75%; animation-delay: 6s;"></div> 
+      <div class="particle" style="width: 50px; height: 50px; top: 40%; left: 50%; animation-delay: 3s;"></div> 
+    </div> 
+
+    <!-- TOP BAR --> 
+    <header class="topbar"> 
+      <div class="topbar-content"> 
+        <div class="topbar-left">
+          <img src="../../shared/img/logos/MARGA-Logo.png"
+        alt="MARGA logo"
+        class="header-logo"
+        onclick="window.location.href='dashboard.html'"
+        style="cursor: pointer;" />
+        </div>
+        <div class="topbar-left"> 
+          <h1 class="logo">🔧 MARGA :: FlowMaster > Flow Manager</h1> 
+        </div> 
+        <div class="topbar-right"> 
+          <span class="user-name">John Doe</span> 
+          <button class="icon-btn">⚙️</button> 
+          <button class="icon-btn">🚪</button>
+          <img src="../../shared/img/logos/CVS-Logo.png" alt="CVS logo" class="header-cvslogo" />
+        </div> 
+      </div> 
+    </header> 
+    <main class="container"> 
+
+      <!-- Search Section --> 
+      <section class="search-section"> 
+        <div class="search-bar"> 
+          <div class="search-input-wrapper">
+            <span class="search-icon">🔍</span> 
+            <input
+                    type="search"
+                    id="globalSearch"
+                    class="search-input"
+                    placeholder="Search Flow"
+                    aria-label="Search"
+                    list="globalSearchList"
+                    />
+                    
+                <datalist id="globalSearchList">
+                    <option value="[ITSC - ALL] Traditional Verification Process"></option>
+                    <option value="[RSSC] Retail Verification Method"></option>
+                    <option value="[CVS] Clients Verification Process"></option>
+                    <option value="[CVS] Vendors Verification Process"></option>
+                    <option value="[CVS] Minute Clinic Medical Directors Verification Process"></option>
+                    <option value="[AETH] How to: Update / Remove Credential ID"></option>
+                    <option value="[ITSC - ALL] How to: Add / Re-Register Microsoft Authenticator"></option>
+                </datalist>
+          </div> 
+        </div> 
+        <div class="filter-controls"> 
+          <button class="filter-btn"> 
+            <span>▼</span> 
+            <span>Filter</span> 
+          </button> 
+          <button class="date-range-btn"> 
+            <span>📅</span> 
+            <span>Date Range</span> 
+          </button> 
+        </div> 
+      </section> 
+
+      <!-- Bottom Actions --> 
+      <div class="bottom-actions"> 
+        <button class="btn-primary"
+        onclick="location.href='Flow_Editor.html'"> <span>➕</span> <span>CREATE NEW FLOW</span> </button> 
+        <button class="btn-secondary"> <span>⏬</span> <span>IMPORT</span> </button> 
+        <button class="btn-secondary"><span>⏫</span> <span>EXPORT ALL</span> </button> 
+      </div> 
+
+      <!-- Verification Flows Section --> 
+      <section class="flow-section"> 
+        <h2 class="section-header"> <span>📋</span> VERIFICATION FLOWS </h2> 
+
+        <!-- [ITSC - ALL] Traditional Verification Process -->
+        <div class="flow-card"> 
+          <div class="flow-header"> 
+            <div class="flow-title-section"> 
+              <div class="flow-title"><span class="flow-icon">✅</span> [ITSC - ALL] Traditional Verification Process</div> 
+                <div class="flow-subtitle">PingID and Mypassword v2.0</div> 
+            </div> 
+              <span class="status-badge status-active">ACTIVE</span> 
+          </div> 
+          <div class="flow-stats"> 
+            <div class="stat-item">Downloaded 234 times this week</div> 
+            <div class="stat-item">Agents rating: ⭐⭐⭐⭐⭐</div> 
+          </div> 
+          <div class="flow-meta">Lastly modified by: Maria G. | Published | Last edit: 13.23 hours ago </div> 
+          <div class="flow-actions"> 
+            <button class="action-btn btn-edit" data-action="edit"
+            onclick="location.href='Flow_Editor.html'"> <span>✏️</span> <span>EDIT</span> </button> 
+            <button class="action-btn btn-stats" data-action="stats"> <span>📄</span> <span>STATS</span> </button> 
+            <button class="action-btn btn-duplicate" data-action="duplicate"> <span>📦</span> <span>PUBLISH</span> </button> 
+            <button class="action-btn btn-delete" data-action="delete"> <span>🗑️</span> <span>DELETE</span> </button> 
+          </div> 
+        </div> 
+
+        <!-- [RSSC] Retail Verification Method -->
+        <div class="flow-card"> 
+          <div class="flow-header"> 
+            <div class="flow-title-section"> 
+              <div class="flow-title"><span class="flow-icon">✅</span> [RSSC] Retail Verification Method</div> 
+                <div class="flow-subtitle">Vendor verification method v2.0</div> 
+            </div> 
+              <span class="status-badge status-active">ACTIVE</span> 
+          </div> 
+          <div class="flow-stats"> 
+            <div class="stat-item">Downloaded 679 times this week</div> 
+            <div class="stat-item">Agents rating: ⭐⭐⭐⭐⭐</div> 
+          </div> 
+          <div class="flow-meta">Lastly modified by: John D. | Published | Last edit: 6 days ago </div> 
+          <div class="flow-actions"> 
+            <button class="action-btn btn-edit" data-action="edit"
+            onclick="location.href='Flow_Editor.html'"> <span>✏️</span> <span>EDIT</span> </button> 
+            <button class="action-btn btn-stats" data-action="stats"> <span>📄</span> <span>STATS</span> </button> 
+            <button class="action-btn btn-duplicate" data-action="duplicate"> <span>📦</span> <span>PUBLISH</span> </button> 
+            <button class="action-btn btn-delete" data-action="delete"> <span>🗑️</span> <span>DELETE</span> </button> 
+          </div> 
+        </div> 
+
+        <!-- [CVS] Clients Verification Process-->
+        <div class="flow-card"> 
+          <div class="flow-header"> 
+            <div class="flow-title-section"> 
+              <div class="flow-title"><span class="flow-icon">✅</span> [CVS] Clients Verification Process</div> 
+                <div class="flow-subtitle">Client verification: WIP</div> 
+            </div> 
+              <span class="status-badge status-active">DRAFT</span> 
+          </div> 
+          <div class="flow-stats"> 
+            <div class="stat-item">Downloaded 0 times this week</div> 
+            <div class="stat-item">Agents rating: N/A </div> 
+          </div> 
+          <div class="flow-meta">Lastly modified by: John D. | Draft | Last edit: 12 hours ago </div> 
+          <div class="flow-actions"> 
+            <button class="action-btn btn-edit" data-action="edit"
+            onclick="location.href='Flow_Editor.html'"> <span>✏️</span> <span>EDIT</span> </button> 
+            <button class="action-btn btn-stats" data-action="stats"> <span>📄</span> <span>STATS</span> </button> 
+            <button class="action-btn btn-duplicate" data-action="duplicate"> <span>📦</span> <span>PUBLISH</span> </button> 
+            <button class="action-btn btn-delete" data-action="delete"> <span>🗑️</span> <span>DELETE</span> </button> 
+          </div> 
+        </div> 
+
+      </section> 
+      
+      <!-- Troubleshooting Flows Section --> 
+      <section class="flow-section"> 
+        <h2 class="section-header"> <span>🔧</span> TROUBLESHOOTING FLOWS </h2> 
+
+        <!-- [AETH] How to: Update / Remove Credential ID -->
+        <div class="flow-card"> 
+          <div class="flow-header"> 
+            <div class="flow-title-section"> 
+              <div class="flow-title"> 
+                <span class="flow-icon">🔄</span> [AETH] How to: Update / Remove Credential ID </div> 
+                <div class="flow-subtitle">VIP Symmantec app</div> 
+              </div> 
+              <span class="status-badge status-active">ACTIVE</span> 
+            </div>
+            <div class="flow-stats"> 
+              <div class="stat-item">Used 600 times this week</div> 
+              <div class="stat-item">Agents rating: ⭐⭐⭐⭐⭐</div> 
+            </div> 
+            <div class="flow-meta">Lastly modified by: John D. | Draft | Last edit: 12 hours ago </div> 
+            <div class="flow-actions"> 
+              <button class="action-btn btn-edit" data-action="edit"
+              onclick="location.href='Flow_Editor.html'"> <span>✏️</span> <span>EDIT</span> </button> 
+              <button class="action-btn btn-stats" data-action="stats"> <span>📄</span> <span>STATS</span> </button> 
+              <button class="action-btn btn-duplicate" data-action="duplicate"> <span>📦</span> <span>PUBLISH</span> </button> 
+              <button class="action-btn btn-delete" data-action="delete"> <span>🗑️</span> <span>DELETE</span> </button> 
+            </div> 
+          </div> 
+
+          <!-- [ITSC - ALL] How to: Add / Re-Register Microsoft Authenticator -->
+          <div class="flow-card"> 
+            <div class="flow-header"> 
+              <div class="flow-title-section"> 
+                <div class="flow-title"> 
+                  <span class="flow-icon">🔄</span> [ITSC - ALL] How to: Add / Re-Register Microsoft Authenticator </div> 
+                  <div class="flow-subtitle">AZURE / Microsoft Authenticator </div> 
+                </div> 
+                <span class="status-badge status-active">ACTIVE</span> 
+              </div>
+              <div class="flow-stats"> 
+                <div class="stat-item">Used 456 times this week</div> 
+                <div class="stat-item">Agents rating: ⭐⭐⭐⭐⭐</div> 
+              </div> 
+              <div class="flow-meta">Lastly modified by: John D. | Draft | Last edit: 3 minutes ago </div> 
+              <div class="flow-actions"> 
+                <button class="action-btn btn-edit" data-action="edit"
+                onclick="location.href='Flow_Editor.html'"> <span>✏️</span> <span>EDIT</span> </button> 
+                <button class="action-btn btn-stats" data-action="stats"> <span>📄</span> <span>STATS</span> </button> 
+                <button class="action-btn btn-duplicate" data-action="duplicate"> <span>📦</span> <span>PUBLISH</span> </button> 
+                <button class="action-btn btn-delete" data-action="delete"> <span>🗑️</span> <span>DELETE</span> </button> 
+              </div> 
+            </div> 
+
+      </section> 
+      
+      <!-- Bottom Actions --> 
+      <div class="bottom-actions"> 
+        <button class="btn-primary"
+        onclick="location.href='Flow_Editor.html'"> <span>➕</span> <span>CREATE NEW FLOW</span> </button> 
+        <button class="btn-secondary"> <span>⏬</span> <span>IMPORT</span> </button> 
+        <button class="btn-secondary"><span>⏫</span> <span>EXPORT ALL</span> </button> 
+      </div> 
+    </main> 
+    <script src="../assets/js/flowmanager.js"></script> 
+  </body> 
+  </html>

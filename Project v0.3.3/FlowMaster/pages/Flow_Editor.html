@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MARGA - FlowMaster :: Verification Tree Admin</title>
+  <link rel="stylesheet" href="../assets/css/floweditor.css" />
+</head>
+<body>
+  <!-- Background Particles (keeps your original vibe) -->
+  <div class="bg-particles" aria-hidden="true">
+    <div class="particle" style="width: 80px; height: 80px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="width: 60px; height: 60px; top: 20%; left: 80%; animation-delay: 2s;"></div>
+    <div class="particle" style="width: 100px; height: 100px; top: 60%; left: 15%; animation-delay: 4s;"></div>
+    <div class="particle" style="width: 70px; height: 70px; top: 70%; left: 75%; animation-delay: 6s;"></div>
+    <div class="particle" style="width: 50px; height: 50px; top: 40%; left: 50%; animation-delay: 3s;"></div>
+  </div>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-content">
+      <div class="topbar-left">
+        <img src="../../shared/img/logos/MARGA-Logo.png"
+        alt="MARGA logo"
+        class="header-logo"
+        onclick="window.location.href='dashboard.html'"
+        style="cursor: pointer;" /><!--Marga logo updated 02-04-2026-->
+      </div>
+      <div class="topbar-left">
+        <h1 class="logo">MARGA :: FlowMaster</h1>
+        <span class="badge-pill">Admin Panel</span>
+      </div>
+      <div class="topbar-right">
+        <span class="user-name">Admin User</span>
+        <button class="icon-btn" type="button" title="Settings">⚙️</button>
+        <button class="icon-btn" type="button" title="Sign out">🚪</button>
+        <img src="../../shared/img/logos/CVS-Logo.png" alt="CVS logo" class="header-cvslogo" /><!--CVS logo updated 02-04-2026-->
+      </div>
+    </div>
+  </header>
+
+  <main class="admin">
+    <div class="admin-header">
+      <div>
+        <h2 class="admin-title">[ITSC - ALL] Traditional Verification Process</h2>
+        <p class="admin-subtitle">Manage a binary (Yes/No) decision workflow with live preview and visual editing.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary" id="btnExport" type="button">📤 Export JSON</button>
+        <button class="btn-secondary" id="btnImport" type="button">📥 Import JSON</button>
+      </div>
+    </div>
+
+    
+  </main>
+
+  <!-- Split Screen -->
+  <section class="workspace">
+    <section class="split">
+    <!-- Left: Visual Workflow Editor -->
+    <section class="panel editor" aria-label="Visual Workflow Editor">
+      <div class="panel-top">
+        <div class="tabs" role="tablist" aria-label="Workflow Views">
+          <button class="tab-btn" data-tab="visual" role="tab" aria-selected="false">🧩 Edit</button>
+          <button class="tab-btn" data-tab="settings" role="tab" aria-selected="false">⚙️ SETTINGS</button>
+          <button class="tab-btn" data-tab="runpreview" role="tab" aria-selected="false">👁️ PREVIEW</button>
+        </div>
+        <div class="hint" id="leftHint" aria-live="polite">Tip: Select a step to edit it on the right.</div>
+      </div>
+
+      <!-- Content area changes with tabs -->
+      <div class="panel-body">
+        <!-- LIST -->
+        <div class="tab-view" data-view="list">
+          <div class="list-header">
+            <div class="list-title">
+              <span class="dot dot-blue"></span>
+              <strong>Steps</strong>
+              <span class="muted" id="stepCount"></span>
+            </div>
+            <div class="list-actions">
+              <button class="btn-primary" id="btnAddFromList" type="button">➕ Create Step</button>
+            </div>
+          </div>
+          <div class="cards" id="stepCards"></div>
+        </div>
+
+        <!-- VISUAL (Mermaid — no canvas) -->
+        <div class="tab-view hidden" data-view="visual">
+          <div class="mermaid-layout">
+            <!-- LEFT: Editor -->
+            <div class="mermaid-editor" aria-label="Mermaid Flow Editor">
+              <div class="mermaid-editor-top">
+                <strong>Mermaid Flow Editor</strong>
+                <span class="muted">Edit the diagram text and click Render.</span>
+              </div>
+
+              <textarea id="mermaidInput" class="mermaid-input" spellcheck="false"></textarea>
+
+              <div class="mermaid-actions">
+                <button class="btn-primary" id="btnMermaidRender" type="button">✨ Render</button>
+                <button class="btn-secondary" id="btnMermaidReset" type="button">↩️ Reset Sample</button>
+              </div>
+
+              <div class="mermaid-help muted">
+                Tip: Use <span class="mono">TD</span> (top-down) or <span class="mono">LR</span> (left-right). Example:
+                <span class="mono">A[Start] -- Yes --> B[Next]</span>
+                <div class="muted" style="margin-top:.4rem">Shortcut: <span class="mono">Ctrl/⌘ + Enter</span> renders.</div>
+              </div>
+
+              <!-- Canva-like Visual Editor Mockup (moved from right column) -->
+              <aside class="panel inspector inspector--visual" aria-label="Visual Editor">
+                <div class="inspector-top inspector-top--visual">
+                  <h3 class="panel-title">Visual Editor</h3>
+                  <span class="muted" id="inspectorHint">Mockup: drag, drop, align, layer.</span>
+                </div>
+
+                <!-- Tool strip -->
+                <div class="ve-toolbar" role="toolbar" aria-label="Visual editor tools">
+                  <button class="tool-btn" type="button" title="Select (V)">🖱️ Select</button>
+                  <button class="tool-btn" type="button" title="Text (T)">🔤 Text</button>
+                  <button class="tool-btn" type="button" title="Shape (R)">⬛ Shape</button>
+                  <button class="tool-btn" type="button" title="Connector (C)">🔗 Connect</button>
+                  <span class="toolbar-spacer"></span>
+                  <button class="tool-btn" type="button" title="Zoom out">➖</button>
+                  <button class="tool-btn" type="button" title="Zoom in">➕</button>
+                </div>
+
+                <div class="inspector-body inspector-body--visual">
+                  <div class="ve-grid">
+                    <!-- Left: Canvas mock -->
+                    <section class="ve-canvas" aria-label="Canvas">
+                      <div class="ve-canvas-top">
+                        <strong>Canvas</strong>
+                        <span class="muted">Mock area (future drag/drop nodes)</span>
+                      </div>
+
+                      <div class="ve-canvas-stage" tabindex="0" aria-label="Canvas stage">
+                        <div class="ve-node ve-node--selected" style="left: 44px; top: 34px;">
+                          <div class="ve-node-title">Start</div>
+                          <div class="ve-node-sub muted">Click to edit</div>
+                        </div>
+
+                        <div class="ve-node" style="left: 260px; top: 140px;">
+                          <div class="ve-node-title">Decision</div>
+                          <div class="ve-node-sub muted">Yes / No</div>
+                        </div>
+
+                        <div class="ve-node" style="left: 480px; top: 70px;">
+                          <div class="ve-node-title">End</div>
+                          <div class="ve-node-sub muted">Final</div>
+                        </div>
+                      </div>
+
+                      <div class="ve-canvas-footer muted">
+                        Tip: This panel is a UI mock. Next step: wire nodes ↔ Mermaid text.
+                      </div>
+                    </section>
+
+                    <!-- Right: Properties + Layers mock -->
+                    <section class="ve-side" aria-label="Properties and layers">
+                      <div class="ve-pane">
+                        <div class="ve-pane-title">Properties</div>
+
+                        <!-- Keeping some of your existing inspector field IDs so future wiring won't hurt -->
+                        <label class="field">
+                          <span class="field-label">Workflow name</span>
+                          <input id="workflowName" type="text" placeholder="Verification workflow name" />
+                        </label>
+
+                        <label class="field">
+                          <span class="field-label">Selected node text</span>
+                          <textarea id="stepQuestion" rows="3" placeholder="Type node label / question..."></textarea>
+                        </label>
+
+                        <div class="btn-row">
+                          <button class="btn-secondary" id="btnCancelEdit" type="button">Cancel</button>
+                          <button class="btn-primary" id="btnSaveStep" type="button">Apply</button>
+                        </div>
+                      </div>
+
+                      <div class="ve-pane">
+                        <div class="ve-pane-title">Layers</div>
+                        <div class="ve-layers">
+                          <div class="ve-layer active">🧩 Start</div>
+                          <div class="ve-layer">🔀 Decision</div>
+                          <div class="ve-layer">🏁 End</div>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </aside>
+            </div>
+
+            <!-- RIGHT: Preview -->
+            <div class="mermaid-preview" aria-label="Mermaid Diagram Preview">
+              <div class="mermaid-preview-top">
+                <strong>Preview</strong>
+              
+                <div class="mermaid-preview-controls">
+                  <button class="mini-btn" id="btnTogglePreviewMode" type="button" title="Toggle Fit / Zoom+Scroll">
+                    Fit
+                  </button>
+              
+                  <button class="mini-btn" id="btnZoomOut" type="button" title="Zoom out" aria-label="Zoom out">➖</button>
+                  <button class="mini-btn" id="btnZoomReset" type="button" title="Reset zoom" aria-label="Reset zoom">⟲</button>
+                  <button class="mini-btn" id="btnZoomIn" type="button" title="Zoom in" aria-label="Zoom in">➕</button>
+              
+                  <span id="mermaidStatus" class="status-pill">Ready</span>
+                </div>
+              </div>
+              <div id="mermaidOutput" class="mermaid-output"></div>
+            </div>
+          </div>
+
+          <div class="workflow-actions">
+            <button class="btn-secondary" id="btnSaveWorkflow" type="button">💾 Save</button>
+            <button class="btn-secondary" id="btnPreviewWorkflow" type="button">👁️ Preview</button>
+            <button class="btn-primary" id="btnPublishWorkflow" type="button">🚀 Publish</button>
+          </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="tab-view hidden" data-view="settings">
+          <div class="settings-grid">
+            <div class="settings-card">
+              <h3>Workflow</h3>
+              <label class="field">
+                <span class="field-label">Workflow name</span>
+                <input id="workflowNameLeft" type="text" placeholder="e.g., Retail Verification Tree" />
+              </label>
+              <div class="inline-note">Saved to <span class="mono">localStorage</span>. Export for long-term storage.</div>
+            </div>
+            <div class="settings-card">
+              <h3>Data</h3>
+              <div class="btn-row">
+                <button class="btn-secondary" id="btnResetSample" type="button">🔁 Reset to Sample</button>
+                <button class="btn-secondary" id="btnClearStorage" type="button">🧹 Clear Storage</button>
+              </div>
+              <label class="field">
+                <span class="field-label">Import JSON</span>
+                <textarea id="importArea" rows="6" placeholder='Paste JSON here and click "Apply Import"...'></textarea>
+              </label>
+              <div class="btn-row">
+                <button class="btn-primary" id="btnApplyImport" type="button">✅ Apply Import</button>
+              </div>
+            </div>
+            <div class="settings-card">
+              <h3>Validation rules</h3>
+              <ul class="bullets">
+                <li>Non-final steps should have exactly 2 options (Yes/No).</li>
+                <li>Each option must have text and a next step.</li>
+                <li>Final steps may have zero options.</li>
+                <li>Publishing enforces binary correctness across all steps.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- RUN PREVIEW -->
+        <div class="tab-view hidden" data-view="runpreview">
+          <div class="run-preview">
+            <div class="run-header">
+              <h3>Interactive Preview</h3>
+              <p class="muted">Simulate how an agent will experience the workflow.</p>
+            </div>
+            <div class="run-box" id="runBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </section>
+  </section>
+  <!-- Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Mermaid (no canvas) -->
+    <script src="../assets/js/mermaid.min.js"></script>
+    <script src="../assets/js/flowEditor.js" type="module"></script>
+  
+  <!-- Mermaid Preview Modal (ONLY preview) -->
+  <div class="modal-overlay hidden" id="mermaidPreviewOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mermaidPreviewTitle">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="mermaidPreviewTitle">Mermaid Preview</div>
+          <div class="modal-subtitle">Flowchart preview</div>
+        </div>
+        <button class="icon-btn modal-close" id="btnCloseMermaidPreview" type="button" title="Close">✖</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="mermaidPreviewOnly" class="mermaid-preview-only"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btnCloseMermaidPreview2" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

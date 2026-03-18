@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset='utf-8'>
+  <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+  <title>MARGA - FlowMaster</title>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <link rel="icon" type="image/x-icon" href="../../shared/img/favicon_io/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+  <!-- Background Particles --> 
+  <div class="bg-particles"> 
+    <div class="particle" style="width: 80px; height: 80px; top: 10%; left: 10%; animation-delay: 0s;"></div> 
+    <div class="particle" style="width: 60px; height: 60px; top: 20%; left: 80%; animation-delay: 2s;"></div> 
+    <div class="particle" style="width: 100px; height: 100px; top: 60%; left: 15%; animation-delay: 4s;"></div> 
+    <div class="particle" style="width: 70px; height: 70px; top: 70%; left: 75%; animation-delay: 6s;"></div> 
+    <div class="particle" style="width: 50px; height: 50px; top: 40%; left: 50%; animation-delay: 3s;"></div> 
+  </div>
+
+ <!-- TOP BAR --> 
+ <header class="topbar"> 
+  <div class="topbar-content">
+    <div class="topbar-left">
+      <img src="../../shared/img/logos/MARGA-Logo.png"
+      alt="MARGA logo"
+      class="header-logo"
+      onclick="window.location.href='../../Pathfinder/pages/app.html'"
+      style="cursor: pointer;" /> <!--Marga logo updated 02-04-2026-->
+    </div> 
+    <div class="topbar-left"> 
+      <h1 class="logo">MARGA :: FlowMaster</h1> 
+    </div> 
+    <div class="topbar-right"> 
+      <span class="user-name">John Doe</span> 
+      <button class="icon-btn">⚙️</button> 
+      <button class="icon-btn">🚪</button> 
+      <img src="../../shared/img/logos/CVS-Logo.png" alt="CVS logo" class="header-cvslogo" /><!--CVS logo updated 02-04-2026-->
+    </div> 
+  </div> 
+</header> 
+<main class="dashboard"> 
+  <h2 class="dashboard-title">Dashboard Overview</h2>
+
+    <!-- METRICS --> 
+    <section class="metrics">
+      <div class="metric-card"> 
+        <span class="metric-icon">💻</span> 
+        <h3>ITSC</h3> 
+        <p>Active: 15 · Draft: 4</p> 
+        <button class="btn-secondary" 
+        onclick="location.href='Flow_manager.html'">MANAGE</button> 
+      </div>
+
+      <div class="metric-card"> 
+        <span class="metric-icon">📋</span> 
+        <h3>RSSC</h3> 
+        <p>Active: 12 · Draft: 3</p> 
+        <button class="btn-secondary" 
+        onclick="location.href='Flow_manager.html'">MANAGE</button> 
+      </div>
+
+      <div class="metric-card"> 
+        <span class="metric-icon">✅</span> 
+        <h3>VERIFICATION METHODS</h3> 
+        <p>Active: 8 · Draft: 2</p> 
+        <button class="btn-secondary" 
+        onclick="location.href='Flow_manager.html'">MANAGE</button> 
+      </div>
+
+      <div class="metric-card"> 
+        <span class="metric-icon">🔧</span> 
+        <h3>TROUBLESHOOT</h3> 
+        <p>Active: 5 · Draft: 1</p> 
+        <button class="btn-secondary" 
+        onclick="location.href='Flow_manager.html'">MANAGE</button> 
+      </div>
+    </section>
+
+    <!-- QUICK STATS --> 
+    <section class="panel">
+      <h2>Recent Flowchart updates (Last 7 Days)</h2> 
+      <ul class="stats-list"> 
+        <li>[ITSC - ALL] Traditional Verification Process</li> 
+        <li>[RSSC] Retail Verification Method</li> 
+        <li>[CVS] Clients Verification Process </li> 
+        <li>[AETH] How to: Update / Remove Credential ID</li> 
+      </ul>
+    </section>
+
+    <!-- RECENT CHANGES --> 
+    <section class="panel">
+      <h2>Recent Changes</h2>
+      <table class="table"> 
+        <thead> 
+          <tr> 
+            <th>Date</th> 
+            <th>Admin</th> 
+            <th>Action</th> 
+          </tr> 
+        </thead>
+        <tbody> 
+          <tr> 
+            <td>Jan 22, 14:30</td> 
+            <td>Maria G.</td> 
+            <td><strong>UPDATED</strong> "[ITSC - ALL] Traditional Verification Process" flow</td> 
+          </tr> 
+          <tr> 
+            <td>Jan 22, 11:15</td> 
+            <td>John D.</td> 
+            <td><strong>CREATED</strong> "[RSSC] Retail Verification Method" flow</td> 
+          </tr> 
+          <tr> 
+            <td>Jan 21, 16:45</td> 
+            <td>Admin</td> 
+            <td>Published <strong>3 FLOWS</strong> to production</td> 
+          </tr> 
+        </tbody> 
+      </table>
+    </section>
+
+    <!-- ACTIONS --> 
+    <footer class="dashboard-actions"> 
+      <button class="btn-primary"
+      onclick="location.href='Flow_Editor.html'">➕ CREATE NEW FLOW</button> 
+      <button class="btn-secondary">📥 IMPORT</button> 
+      <button class="btn-secondary">📊 ANALYTICS</button> 
+    </footer> 
+    <script src="../assets/js/dashboard.js"></script> 
+  </main>
+</body>
+</html>
