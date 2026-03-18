@@ -1,0 +1,84 @@
+MARGA :: FlowMaster — Admin & Flow Editor
+Version badge in UI: Guided Ticket Creator v0.2.1 
+Primary purpose: A lightweight, in-browser toolkit to **manage verification workflows**, edit them visually (Mermaid-based), and preview/publish flows for agents.
+
+What’s included
+- **Dashboard**: high-level metrics and quick navigation.
+- **Flow Manager**: search, filter, and take actions (Edit, Stats, Publish, Delete) on flows.
+- **Flow Editor**: Mermaid-text editor with live preview, zoom/fit modes, and a mock visual editor panel.
+- **Mermaid Loader**: small helper that exposes Mermaid as `window.mermaid` and emits a `mermaid:ready` event.
+
+Quick start
+> **Tip:** Because the Mermaid loader uses ESM modules, open the project through a local web server (not `file://`).
+
+1. Start a local server from the project root, for example:
+   ```bash
+   # Python 3
+   python -m http.server 8000
+   ```
+2. Open `http://localhost:8000/` and navigate to `MARGA/FlowMaster/pages/Dashboard.html` (or your local path).
+3. From the Dashboard → **MANAGE** to open Flow Manager → **EDIT** to open Flow Editor.
+
+Architecture & Data Flow
+This project is **frontend-only** and stores state in the DOM and (optionally) `localStorage`. It focuses on a fast UX with minimal dependencies.
+
+Key interactions
+- **Flow Editor** calls `mermaid.render(id, code)` and injects the returned SVG into the preview area.
+- **Flow Manager** binds click handlers to each `.action-btn` (Edit, Stats, Publish, Delete) and shows toasts/modals as feedback.
+- **Dashboard** and **Flow Manager** add the same ripple animation to interactive controls for a consistent feel.
+
+State & persistence
+- Flow lists are populated from in-memory defaults; export/import is handled as JSON files.
+- The editor keeps the Mermaid source in a `<textarea>` and re-renders on demand.
+
+Error handling
+- Rendering failures in Mermaid show a friendly error with the thrown message.
+- Destructive actions (Delete) use a modal confirmation.
+
+Code Reference
+    dashboard.js
+        Attaches a **ripple effect** to `.btn-primary`, `.btn-secondary`, and `.metric-card`.
+        Injects `@keyframes ripple` into the page.
+
+flowmanager.js
+    Class: `FlowManager`
+        **Properties**
+        `flows`: Array of flow metadata used to populate cards.
+
+Methods (highlights)
+- `loadFlows()`: Returns default flows. Replace with real persistence as needed.
+- `initializeEventListeners()`: Wires search, action buttons, and global ripple effects.
+- `handleSearch(query)`: Filters flow cards by title/subtitle; shows a toast if nothing matches.
+- `handleAction(action, title, card)`: Routes card actions (edit/stats/duplicate/delete/publish/archive).
+- `publishFlow(title, card)`: Converts a `DRAFT` badge to `ACTIVE` with visual feedback.
+- `deleteFlow(title, card)`: Asks for confirmation via `showModal()` and removes the card.
+- `handleImport() / handleExport()`: JSON import/export helpers using Blob and FileReader.
+- `showToast(message, type)`: Creates a temporary toast element.
+- `showModal(title, message, onConfirm)`: Simple modal dialog with Cancel/Confirm.
+- `addRippleEffect()`: Attaches ripple animation to all buttons and cards.
+
+`flowEditor.js`
+
+Constants & helpers
+- `MERMAID_SAMPLE`: Default sample diagram used in the editor.
+- `setMermaidStatus(text, type)`: Updates a little status pill.
+- `normalizeMermaidSvg()`: Makes the rendered SVG responsive (removes width/height, sets `viewBox`).
+
+Preview modes
+- `applyPreviewMode()`: Toggles between **Fit** and **Zoom/Scroll** container behavior.
+- `setZoom(nextZoom)`: Clamps zoom to 40%–300% in Zoom/Scroll mode.
+- `wirePreviewControls()`: Binds Fit/Zoom controls.
+
+Rendering
+- `renderMermaidFromEditor()`: Renders Mermaid code from the textarea, handles errors, and updates SVG.
+- `initMermaidVisual()`: Seeds the editor with the sample and wires Render/Reset and `Ctrl/Cmd+Enter` shortcut.
+
+Tabs & modal
+- `setTab(name)`: Switches views and updates hints.
+- `wireTabs()`: Click handlers for the three tabs.
+- `openMermaidPreviewOnly()` / `closeMermaidPreviewOnly()`: Copies the on-page SVG into a modal-only preview.
+- `wirePreviewModal()`: Wires the Preview button and close affordances (buttons, backdrop, Escape).
+
+`mermaid.min.js`
+- Injects a module script that imports Mermaid ESM from a CDN, assigns it to `window.mermaid`, and dispatches `mermaid:ready`.
+- For offline or pinned deployments, replace the CDN import with a local module path.

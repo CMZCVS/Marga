@@ -1,0 +1,96 @@
+MARGA :: PathFinder — App + JS Modules Documentation
+Version badge in UI: Guided Ticket Creator v0.2.1 
+Primary purpose: App shell for the MARGA PathFinder web UI that guides agents through verification workflows and builds a structured ticket summary. [app | HTML]
+
+Scope: This covers the app shell (app.html) and the three core scripts:
+flowcharts.js (flow definitions), workflow.js (workflow engine + rendering), ticketSummary.js (ticket form behaviors).
+
+Quick Map of the App
+    UI shell: header (logos, search, role toggle, import), split view with Workflow (left) and Ticket Summary (right).
+    Theme switching: toggles theme-itsc / theme-rssc on <body> based on the selected role (ITSC default).
+    Scripts loaded by the page: ../assets/js/flowcharts.js, ../assets/js/workflow.js, ../assets/js/ticketSummary.js.
+
+
+flowcharts.js — Flow Definitions
+    Purpose:
+        Declares the flow graph data (question → response → next step) for multiple verification flows. 
+        The workflow engine reads this object at runtime.
+    Exposed Data
+        A single global: flowcharts with three flows:
+            standardVerification (default flow)
+            vipAccessVerification (aka “Verification Method 2: VIP Access”)
+            managerVerification (aka “Verification Method 4: Manager Verification”)
+    Step fields
+        id: string step ID (e.g., "START", "A", "B").
+        question: the prompt shown in the UI.
+        yesText / noText: text appended to the verification summary when the user answers.
+        yesNext / noNext:
+
+        either a string step ID or a terminal marker like "END_SUCCESS"
+        or a cross‑flow jump: { flow: "vipAccessVerification", step: 0 } (switches flow and goes to numeric step index).
+
+workflow.js — Workflow Engine & UI Rendering
+    Purpose
+        Provides the state machine, DOM rendering, progress updates, summary accumulation, reset, and (optional) search wiring. It expects flowcharts to be present globally.
+    
+    Global/Module State
+        currentFlowName = "standardVerification"
+        currentStep = 0
+        workflowStarted = false (gates YES/NO until the START button is pressed on the first step)
+        var summary = [] — declared with var so it’s attached to window for other modules (e.g., ticketSummary.js).
+    Key Functions
+        getCurrentFlow() / getCurrentStep() — read current flow/step from flowcharts.
+        updateFlowIndicator() — writes the flow name into #flowIndicator (prefixed with 🔹).
+        updateProgress() — updates #progressBar width and #stepIndicator text based on currentStep.
+        displayCurrentStep() — renders the step UI into #workflowContent.
+            On the first step before start, it shows a START button and blocks YES/NO.
+            Otherwise, it renders YES and NO buttons.
+            Buttons invoke handleStart() / handleAnswer('yes'|'no').
+        showCompletion(endType) — replaces workflow content with a completion panel:
+            "END_SUCCESS" → ✅ “Verification completed successfully! Proceed with account management.”
+            "END_MANAGER" → ⚠️ “Caller advised to contact their manager for assistance.”
+            Any other marker → ℹ️ generic “Flow completed.”
+        updateSummary() — reveals #summaryDisplay and writes summary.join("\n") into #summaryText when there’s at least one line; hides otherwise.
+        handleStart() — sets workflowStarted = true and refreshes UI/progress/indicator (first step only).
+        handleAnswer(answer) — appends a ✔/✗ line to summary using the step’s yesText/noText, then navigates:
+            If nextStep is a string:
+                If it starts with "END_", triggers showCompletion(...).
+                Else increments currentStep.
+            If nextStep is { flow, step }, jumps across flows.
+            Always calls updateSummary(), updateProgress(), updateFlowIndicator().
+        resetFlow() — full reset of workflow state and Ticket Summary fields:
+            Resets currentFlowName, currentStep, summary, workflowStarted.
+            Clears #employeeId, #username, #callback, #issue, #troubleshooting; resets #domain to default.
+            Clears dynamic fields container #dynamicFieldsContainer.
+            Calls window.resetDynamicFieldMenu() if present (hook for ticketSummary.js).
+            Hides/clears verification steps UI and re-renders the first step.
+        Optional Search Wiring (IIFE) — Looks for #globalSearch and a non-existent #globalSearchBtn; 
+        if both exist, logs the query and appends “Search: …” into #issue. Currently does nothing because the button doesn’t exist in app.html.
+        Initialization — On DOMContentLoaded, calls displayCurrentStep(), updateProgress(), updateFlowIndicator().
+
+ticketSummary.js — Ticket Form Behaviors
+    Purpose
+        This file manages the ticket summary side: copying the formatted summary, a quick “Call disconnected” note, dynamic “＋” tab fields (add/remove), and a domain→datalist template filter. 
+        (The uploaded file includes a header comment describing its features; implementation content appears truncated in the provided snippet.)
+    Declared Features
+        Copy formatted ticket summary to clipboard (supports dynamic fields).
+        Quick “Call disconnected” note helper for the Troubleshooting textarea.
+        Dynamic “＋” tab fields: add/remove with ❌ button; single‑add constraints.
+        Domain → datalist filter for Global Search templates.
+        (Comment ends with “This file is designed for classic …”, indicating classic script mode / globals.)
+    Integration Points
+        app.html wires UI buttons to functions expected in this module:
+        Copy → copySummary()
+        Quick Disconnect (☎) → addCallDisconnectedNote()
+        Reset Flow button relies on workflow.js, but resetFlow() calls window.resetDynamicFieldMenu?.()—this hook is expected to be defined in ticketSummary.js.
+        The “＋” button toggles #addFieldMenu, and selected menu items should inject fields into #dynamicFieldsContainer.
+
+Module Interactions & Data Flow
+    flowcharts.js → workflow.js
+        The engine reads flowcharts[currentFlowName].steps[currentStep] to render the question and determine next transitions.
+    workflow.js → ticketSummary.js
+        summary (a var) lives on window so ticketSummary can read/format it.
+        resetFlow() calls window.resetDynamicFieldMenu() if present to reset ticket-side dynamic UI.
+    app.html → both modules
+        Wires click handlers (resetFlow(), copySummary(), addCallDisconnectedNote()), and exposes container IDs (#workflowContent, #summaryText, etc.).
+        Provides the Role toggle; an inline script applies CSS theme classes on change
